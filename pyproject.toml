@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bg-server"
+version = "0.1.0"
+description = "An MCP server built with Smithery"
+authors = [
+    {name = "Meir Kadosh", email = "themeirmedia@gmail.com"}
+]
+
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.15.0",
+    "pydexcom>=0.4.1",
+    "httpx>=0.27.0",
+    "smithery>=0.4.2",
+]
+
+[project.scripts]
+dev = "smithery.cli.dev:main" # Run the MCP server in development mode
+start = "smithery.cli.start:main" # Run the MCP server in production mode
+playground = "smithery.cli.playground:main" # Run server with interactive testing playground
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["bg_server"]
+
+[tool.smithery]
+server = "bg_server:create_server" # Function that returns a patched FastMCP server
+log_level = "warning" # Production log level (optional, defaults to "warning")
